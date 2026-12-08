@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软件库 - 星辉工作室</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        nav {
+            width: 100%;
+            background-color: #333;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .header {
+            text-align: center;
+            margin: 3rem auto 1rem;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            color: #ff6600;
+            margin: 0 0 0.5rem;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        .content {
+            width: min(1080px, 92%);
+            margin: 0 auto 3rem;
+            text-align: left;
+        }
+        .section-title {
+            margin: 2rem 0 1rem;
+            color: #333;
+            font-size: 1.35rem;
+            border-left: 4px solid #ff6600;
+            padding-left: 0.75rem;
+        }
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+        .category-nav a {
+            display: inline-block;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            background-color: white;
+            color: #ff6600;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .category-nav a:hover {
+            background-color: #fff1e6;
+        }
+        .empty-note {
+            color: #888;
+            font-size: 0.95rem;
+        }
+        .category-desc {
+            color: #666;
+            margin: 0.25rem 0 1rem;
+            font-size: 0.95rem;
+        }
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.75rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #777;
+        }
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+        .software-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.1rem 1.2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .software-card h3 {
+            margin: 0 0 0.5rem;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        .software-card p {
+            margin: 0.35rem 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        .software-card a {
+            color: #ff6600;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .software-card a:hover {
+            text-decoration: underline;
+        }
+        .software-tag {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            background-color: #fff1e6;
+            color: #ff6600;
+            font-size: 0.85rem;
+        }
+        .footer {
+            width: 100%;
+            background-color: #333;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <ul>
+        <li><a href="index.html#about">关于我</a></li>
+        <li><a href="index.html#projects">我的项目</a></li>
+        <li><a href="software.html">软件库</a></li>
+        <li><a href="index.html#contact">联系方式</a></li>
+    </ul>
+</nav>
+
+<div class="header">
+    <h1>软件库</h1>
+    <p>整理常用 Windows 工具、开发环境和旧系统兼容软件；页面只保留官网入口、用途和备注，不托管安装包。</p>
+</div>
+
+<main class="content">
+    <div class="category-nav">
+        <a href="#browser">浏览器与网络</a>
+        <a href="#dev">开发工具</a>
+        <a href="#office">办公与效率</a>
+        <a href="#media">影音与图像</a>
+        <a href="#system">系统工具</a>
+        <a href="#os">操作系统</a>
+        <a href="#security">安全与运维</a>
+        <a href="#runtime">运行库与依赖</a>
+        <a href="#legacy">旧系统兼容</a>
+        <a href="#portable">绿色便携工具</a>
+        <a href="#docs">文档与笔记</a>
+    </div>
+
+    <h2 class="section-title" id="browser">浏览器与网络</h2>
+    <p class="category-desc">浏览器、下载工具、远程连接、网络抓包、代理与网络调试类软件。</p>
+    <div class="software-grid">
+        <div class="software-card">
+            <h3><a href="https://google.cn/chrome/" target="_blank" rel="noopener noreferrer">Google Chrome</a></h3>
+            <p>谷歌官方浏览器，速度快、扩展生态完整，支持书签密码同步、安全检查和多平台使用。</p>
+            <div class="meta-row">
+                <span>分类：浏览器与网络</span>
+                <span>类型：桌面浏览器</span>
+                <span>系统：Windows / macOS / Android / iOS</span>
+            </div>
+            <span class="software-tag">浏览器 · 免费</span>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="dev">开发工具</h2>
+    <p class="category-desc">编码、版本管理、构建、数据库、接口调试和代码辅助工具。</p>
+    <div class="software-grid">
+        <p class="empty-note">待补充：VS Code、IntelliJ IDEA、Git、Maven、Node.js、Postman、Navicat、DBeaver、Docker Desktop 等。</p>
+    </div>
+
+    <h2 class="section-title" id="office">办公与效率</h2>
+    <p class="category-desc">解压压缩、文件管理、截图录屏、输入法、日程协作和常用效率工具。</p>
+    <div class="software-grid">
+        <div class="software-card">
+            <h3><a href="http://www.xinshuru.com" target="_blank" rel="noopener noreferrer">手心输入法</a></h3>
+            <p>拼音输入为主，主打无广告、界面简洁，支持中英混输、智能纠错和个性短语。</p>
+            <div class="meta-row">
+                <span>分类：办公与效率</span>
+                <span>类型：拼音输入法</span>
+                <span>系统：Windows / Android / iOS / macOS</span>
+            </div>
+            <span class="software-tag">输入法 · 免费</span>
+        </div>
+        <div class="software-card">
+            <h3><a href="http://www.jpwb.cc/index.htm" target="_blank" rel="noopener noreferrer">极品五笔输入法</a></h3>
+            <p>原生五笔输入法，支持简体/繁体、GBK 扩展字符集和冷僻字输入，适合五笔用户与打字场景。</p>
+            <div class="meta-row">
+                <span>分类：办公与效率</span>
+                <span>类型：五笔输入法</span>
+                <span>系统：Windows 32/64 位</span>
+            </div>
+            <span class="software-tag">输入法 · 免费</span>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="media">影音与图像</h2>
+    <p class="category-desc">视频播放、音频处理、图片查看、截图修图、格式转换和媒体管理工具。</p>
+    <div class="software-grid">
+        <p class="empty-note">待补充：VLC、PotPlayer、mpv、OBS Studio、GIMP、IrfanView、格式工厂、Audacity 等。</p>
+    </div>
+
+    <h2 class="section-title" id="system">系统工具</h2>
+    <p class="category-desc">Windows 维护、更新控制、服务管理、磁盘清理、进程排查和系统增强工具。</p>
+    <div class="software-grid">
+        <div class="software-card">
+            <h3><a href="https://www.sordum.org/9470/windows-update-blocker-v1-8/" target="_blank" rel="noopener noreferrer">Windows Update Blocker</a></h3>
+            <p>用于禁用或恢复 Windows 更新服务，绿色便携，支持 Win10/11。</p>
+            <div class="meta-row">
+                <span>分类：系统工具</span>
+                <span>授权：免费</span>
+                <span>备注：可禁用更新服务并保护服务配置</span>
+            </div>
+            <span class="software-tag">系统工具 · 免费</span>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="os">操作系统</h2>
+    <p class="category-desc">常用 Windows 桌面系统版本与授权版本记录；页面仅整理系统版本信息，不提供盗版镜像或激活工具。</p>
+    <div class="software-grid">
+        <div class="software-card">
+            <h3>Windows XP</h3>
+            <p>早期 Windows 桌面系统，可归档了解旧设备兼容背景；当前仅适合隔离旧机或测试环境。</p>
+            <div class="meta-row">
+                <span>版本：专业版 / 企业版（按历史发布版本记录）</span>
+                <span>定位：旧系统兼容归档</span>
+            </div>
+            <span class="software-tag">操作系统 · 已停止支持</span>
+        </div>
+        <div class="software-card">
+            <h3>Windows 7</h3>
+            <p>经典桌面系统，常用于旧业务软件、打印机、工业设备和遗留兼容场景。</p>
+            <div class="meta-row">
+                <span>版本：专业版 / 企业版</span>
+                <span>定位：旧业务兼容</span>
+            </div>
+            <span class="software-tag">操作系统 · 需注意兼容</span>
+        </div>
+        <div class="software-card">
+            <h3>Windows 10</h3>
+            <p>当前主力桌面系统，兼容新旧软件，适合日常办公、开发和内网业务终端。</p>
+            <div class="meta-row">
+                <span>版本：专业版 / 企业版</span>
+                <span>定位：日常办公与业务终端</span>
+            </div>
+            <span class="software-tag">操作系统 · 常用</span>
+        </div>
+        <div class="software-card">
+            <h3>Windows 11</h3>
+            <p>新版 Windows 桌面系统，适合满足硬件要求的新设备、日常办公和后续长期使用。</p>
+            <div class="meta-row">
+                <span>版本：专业版 / 企业版</span>
+                <span>定位：新设备与长期迭代</span>
+            </div>
+            <span class="software-tag">操作系统 · 新版</span>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="security">安全与运维</h2>
+    <p class="category-desc">安全防护、远程运维、备份同步、日志排查、磁盘镜像和硬件检测工具。</p>
+    <div class="software-grid">
+        <div class="software-card">
+            <h3><a href="https://www.huorong.cn/" target="_blank" rel="noopener noreferrer">火绒安全软件</a></h3>
+            <p>轻量级 PC 终端安全软件，提供病毒防护、弹窗拦截、网络防护和系统安全工具，资源占用较低。</p>
+            <div class="meta-row">
+                <span>分类：安全与运维</span>
+                <span>类型：安全防护 / 防火墙辅助</span>
+                <span>系统：Windows XP 及以上、Windows Server</span>
+            </div>
+            <span class="software-tag">安全软件 · 个人免费</span>
+        </div>
+        <div class="software-card">
+            <h3><a href="https://sunlogin.oray.com/product/personal-products" target="_blank" rel="noopener noreferrer">向日葵远程控制</a></h3>
+            <p>贝锐向日葵远程协助工具，支持跨平台远程控制、文件传输和远程运维，可用于现场问题协助处理。</p>
+            <div class="meta-row">
+                <span>分类：安全与运维</span>
+                <span>类型：远程协助 / 远程桌面</span>
+                <span>系统：Windows / macOS / Linux / Android / iOS</span>
+            </div>
+            <span class="software-tag">远程协助 · 基础免费</span>
+        </div>
+    </div>
+
+    <h2 class="section-title" id="runtime">运行库与依赖</h2>
+    <p class="category-desc">软件运行所需的基础组件、框架、语言环境和 WebView 依赖。</p>
+    <div class="software-grid">
+        <p class="empty-note">待补充：VC++ 运行库合集、.NET Framework、Java JRE/JDK、WebView2 Runtime、DirectX、MySQL/PostgreSQL 客户端依赖等。</p>
+    </div>
+
+    <h2 class="section-title" id="legacy">旧系统兼容</h2>
+    <p class="category-desc">医院 HIS、养老 OA、WMS 等旧业务系统的兼容组件、驱动、控件和浏览器环境。</p>
+    <div class="software-grid">
+        <p class="empty-note">待补充：IE/Edge IE 模式、ActiveX 控件、UKey 驱动、打印控件、旧 Java 运行环境、Oracle 客户端、SQL Server 旧驱动等。</p>
+    </div>
+
+    <h2 class="section-title" id="portable">绿色便携工具</h2>
+    <p class="category-desc">免安装、可放入工具箱随用随取的命令行小工具和运维排障程序。</p>
+    <div class="software-grid">
+        <p class="empty-note">待补充：Scoop 常用包、PowerToys、PuTTY、Advanced IP Scanner、Recuva、Bulk Rename Utility 等。</p>
+    </div>
+
+    <h2 class="section-title" id="docs">文档与笔记</h2>
+    <p class="category-desc">文档编辑、PDF 阅读转换、Markdown 笔记、表格处理和写作辅助工具。</p>
+    <div class="software-grid">
+        <p class="empty-note">待补充：WPS/Office、PDF 阅读器、Typora/Obsidian、VS Code Markdown 插件、Excel 辅助工具等。</p>
+    </div>
+</main>
+
+<div class="footer">
+    <div>Copyright 2007 - 2025 &copy; 星辉工作室 Technology Co., LTD. All Rights Reserved.</div>
+    <div><a href="index.html">返回主页</a></div>
+</div>
+</body>
+</html>
